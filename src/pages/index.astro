@@ -10,6 +10,14 @@ const searchIndex=professions.map(({slug,name,aliases,sector})=>({slug,name,alia
 ---
 <Layout title="Who opened the door to your career?" active="Index"><div class="frame">
 <TraceStart/>
+<section class="training-entry" aria-labelledby="training-entry-title">
+  <div>
+    <p class="training-entry-label">Training guide · Washington, DC</p>
+    <h2 id="training-entry-title">Patient care technician training</h2>
+    <p>Compare UDC and GW Health Network on cost, schedule, and eligibility.</p>
+  </div>
+  <a href="/paths/dc-patient-care-technician/">Open the training guide <span aria-hidden="true">→</span></a>
+</section>
 <HistoryStories/>
 <StudyEntry/>
 <section class="directory" id="directory"><div class="section-head"><div><div class="eyebrow">DIRECTORY <b>/</b> 01</div><h2>Profession index</h2></div><span class="indexcount" aria-live="polite" id="result-count">{professions.length} professions</span></div>
@@ -36,6 +44,11 @@ const searchIndex=professions.map(({slug,name,aliases,sector})=>({slug,name,alia
   bindProfessionIndex();
 </script>
 <style>
+.training-entry { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin: 24px 0 32px; padding: 16px; background: #eeeff7; border-inline-start: 3px solid var(--action); }
+.training-entry-label { color: var(--rust); font: 650 .75rem/1.4 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+.training-entry h2 { margin: 8px 0; font: 500 clamp(1.5rem, 3vw, 2rem)/1.12 var(--serif); letter-spacing: -.02em; }
+.training-entry div p:last-child { color: var(--muted); line-height: 1.5; }
+.training-entry a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; color: var(--action); text-decoration: underline; text-underline-offset: .18em; font-weight: 700; }
 .index-go, .index-action { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; color:var(--action,var(--teal)); font-weight:650; }
 .index-go { flex:none; padding:0 4px; }
 .directory-match { display:flex; justify-content:space-between; align-items:center; gap:10px 22px; margin-top:14px; padding:12px 16px; border-inline-start:3px solid var(--rust,var(--teal)); background:var(--panel); overflow-wrap:anywhere; }
