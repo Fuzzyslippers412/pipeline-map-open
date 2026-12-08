@@ -1,0 +1,410 @@
+---
+import Layout from '../../components/Layout.astro';
+import comparison from '../../../data/pilots/dc-patient-care-technician.json';
+import {howardNursingDecisions} from '../../lib/howard-nursing-decisions.js';
+import {applicationWindow, applicationWindowState, questions, routeActions, startingPointSummaries} from '../../lib/dc-pct-guide.js';
+
+const statusLabels = {listed: 'Public listing', confirmed: 'Confirmed by admissions', dated: 'Dated record', open: 'Still to verify'};
+const sources = new Map(comparison.sources.map(source => [source.id, source]));
+const rows = new Map(comparison.rows.map(row => [row.id, row]));
+const questionRows = {
+  udc: ['intake', 'pay', 'schedule'],
+  'gw-health': ['intake', 'pay'],
+};
+type RouteId = keyof typeof questionRows;
+type RowId = 'intake' | 'pay' | 'schedule' | 'admission' | 'credential';
+const updated = new Intl.DateTimeFormat('en-US', {dateStyle: 'long', timeZone: 'UTC'})
+  .format(new Date(comparison.updatedOn));
+const payProtection = howardNursingDecisions[0].sources[0];
+const windowDay = applicationWindow.label.replace(/, \d{4}$/, '');
+const cellFor = (rowId: string, routeId: string) => rows.get(rowId)!.cells[routeId as RouteId];
+const predatesWindow = (routeId: string, text: string) => routeId === applicationWindow.routeId && text.includes(windowDay);
+const tel = (phone: string) => 'tel:+1' + phone.replaceAll('-', '');
+---
+<Layout
+  title="Patient care technician training in Washington, DC"
+  active="Paths"
+  desc="Compare college-based and employer-paid patient care technician training records in Washington, DC, with citations and questions to ask before applying."
+>
+  <div class="frame route-pilot" data-pct-guide data-window={applicationWindowState()}>
+    <script is:inline define:vars={{closesAt: applicationWindow.closesAt}}>
+      document.querySelector('[data-pct-guide]').dataset.window = Date.now() >= closesAt ? 'past' : 'open';
+    </script>
+    <header class="pilot-header">
+      <nav aria-label="Breadcrumb"><a href="/paths/">Paths</a><span aria-hidden="true">/</span><span>Training guides</span></nav>
+      <h1>Patient care technician training</h1>
+      <p class="place">{comparison.jurisdiction}</p>
+    </header>
+
+    <section class="pair routes" aria-label="Training routes">
+      {comparison.routes.map(route => {
+        const action = routeActions[route.id as RouteId];
+        return (
+          <section class:list={['route-intro', route.id]} aria-labelledby={'route-title-' + route.id}>
+            <h2 id={'route-title-' + route.id}>{route.shortTitle}</h2>
+            {action.status.open === action.status.past
+              ? <p class="intake-status">{action.status.open}</p>
+              : <p class="intake-status"><span data-when="open">{action.status.open}</span><span data-when="past">{action.status.past}</span></p>}
+            <a class="intake-link" href={'#next-' + route.id}>{action.label}</a>
+          </section>
+        );
+      })}
+    </section>
+    <p class="review-note">Guide updated <time datetime={comparison.updatedOn}>{updated}</time></p>
+
+    <section class="pair starting" id="starting-points" aria-label="Where to start">
+      {comparison.startingPoints.map(point => {
+        const summary = startingPointSummaries[point.id as keyof typeof startingPointSummaries];
+        return (
+          <article class="start" id={point.id} aria-labelledby={'start-' + point.id}>
+            <h2 id={'start-' + point.id}>{summary.heading}</h2>
+            <p>{summary.short}</p>
+            <a class="intake-link" href={sources.get(point.actionSourceId)!.url}>{point.actionLabel}</a>
+            <details data-pct-details>
+              <summary>{summary.detailsLabel}</summary>
+              <p>{point.text}</p>
+              <p class="check"><strong>Next step</strong> {point.nextStep}</p>
+              <ul class="source-links" aria-label="Sources">
+                {point.sourceIds.map(id => <li><a href={'#source-' + id}>{sources.get(id)!.title}</a></li>)}
+              </ul>
+            </details>
+          </article>
+        );
+      })}
+    </section>
+
+    <section class="comparison" aria-labelledby="compare-title" id="compare-routes">
+      <h2 id="compare-title">Cost, schedule, and eligibility</h2>
+      {questions.map(question => (
+        <section class="question" aria-labelledby={question.id + '-title'} id={question.id}>
+          <h3 id={question.id + '-title'}>{question.title}</h3>
+          <div class="pair answers">
+            {comparison.routes.map(route => (
+              <div class:list={['answer', route.id]}>
+                <h4>{route.shortTitle}</h4>
+                {question.answers[route.id as RouteId].map(answer => <p><strong>{answer.lead}</strong> {answer.text}</p>)}
+              </div>
+            ))}
+          </div>
+          {question.sharedAnswer && <p class="shared-answer"><strong>{question.sharedAnswer.lead}</strong> {question.sharedAnswer.text}</p>}
+          <details data-pct-details>
+            <summary>{question.detailsLabel}</summary>
+            {question.rows.map(id => {
+              const row = rows.get(id)!;
+              return (
+                <section class="comparison-row" aria-labelledby={'row-' + row.id} id={row.id}>
+                  <h4 class="row-label" id={'row-' + row.id}>{row.label}</h4>
+                  <div class="pair">
+                    {comparison.routes.map(route => {
+                      const cell = cellFor(id, route.id);
+                      return (
+                        <div class:list={['route-cell', route.id]}>
+                          <h5>{route.shortTitle}</h5>
+                          <p class:list={['record-status', cell.status]}>{statusLabels[cell.status as keyof typeof statusLabels]}</p>
+                          {predatesWindow(route.id, cell.text) && <p class="dated-note" data-when="past">This record was written before the {applicationWindow.label} application day.</p>}
+                          {cell.text.split('\n\n').map(paragraph => <p class="claim">{paragraph}</p>)}
+                          {!questionRows[route.id as RouteId].includes(id) && <p class="check"><strong>Ask the program</strong> {cell.question}</p>}
+                          <ul class="source-links" aria-label="Sources">
+                            {cell.sourceIds.map(sourceId => <li><a href={'#source-' + sourceId}>{sources.get(sourceId)!.title}</a></li>)}
+                          </ul>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+              );
+            })}
+            {question.showBoard && (
+              <section class="board-note" aria-labelledby="board-title">
+                <h4 class="row-label" id="board-title">What the District requires</h4>
+                <p>{comparison.shared.text}</p>
+                <p class="check"><strong>Ask the DC Board of Nursing</strong> {comparison.shared.question}</p>
+                <ul class="source-links" aria-label="District sources">
+                  {comparison.shared.sourceIds.map(sourceId => <li><a href={'#source-' + sourceId}>{sources.get(sourceId)!.title}</a></li>)}
+                </ul>
+              </section>
+            )}
+          </details>
+        </section>
+      ))}
+    </section>
+
+    <section class="contacts" aria-labelledby="contact-title">
+      <div class="section-heading">
+        <h2 id="contact-title">Next steps</h2>
+        <button class="print-guide" type="button" data-print-pilot hidden>Print guide</button>
+      </div>
+      <div class="pair">
+        {comparison.routes.map(route => {
+          const action = routeActions[route.id as RouteId];
+          const intake = cellFor('intake', route.id);
+          const applicationUrl = sources.get(route.contactSourceId)!.url;
+          return (
+            <article class:list={['contact-card', route.id]} aria-labelledby={'contact-' + route.id} id={'next-' + route.id} tabindex="-1">
+              <h3 id={'contact-' + route.id}>{action.heading}</h3>
+              {route.nextStepDetail
+                ? <a class="primary-action" href={applicationUrl}>{route.sourceLinkLabel}</a>
+                : <a class="primary-action" href={tel(route.phone)}>Call the Academy at {route.phone}</a>}
+              <div class="contact-links">
+                {route.nextStepDetail && <a href={tel(route.phone)}>Call {route.phone}</a>}
+                <a href={'mailto:' + route.email}>{route.email}</a>
+                {route.healthcarePhone && <a href={tel(route.healthcarePhone)}>Call healthcare at {route.healthcarePhone}</a>}
+                {!route.nextStepDetail && <a href={applicationUrl}>{route.sourceLinkLabel}</a>}
+              </div>
+              {route.nextStepDetail ? (
+                <Fragment>
+                  <p data-when="open">{route.nextStepDetail}</p>
+                  <p data-when="past">{action.pastNote}</p>
+                  <details data-when="past" data-pct-details>
+                    <summary>{action.recordLabel}</summary>
+                    <p>{route.nextStepDetail}</p>
+                  </details>
+                </Fragment>
+              ) : <p>{route.summary}</p>}
+              <details data-pct-details>
+                <summary>Questions to ask</summary>
+                <ul class="ask-list">
+                  {questionRows[route.id as RouteId].map(id => <li>{cellFor(id, route.id).question}</li>)}
+                </ul>
+              </details>
+              <details data-pct-details>
+                <summary>Application record and sources</summary>
+                <p class:list={['record-status', intake.status]}>{statusLabels[intake.status as keyof typeof statusLabels]}</p>
+                {predatesWindow(route.id, intake.text) && <p class="dated-note" data-when="past">This record was written before the {applicationWindow.label} application day.</p>}
+                {intake.text.split('\n\n').map(paragraph => <p class="claim">{paragraph}</p>)}
+                <ul class="source-links" aria-label="Sources">
+                  {intake.sourceIds.map(sourceId => <li><a href={'#source-' + sourceId}>{sources.get(sourceId)!.title}</a></li>)}
+                </ul>
+              </details>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="more-records" aria-labelledby="more-title">
+      <h2 id="more-title">More records</h2>
+      <details data-pct-details id="credential">
+        <summary>{rows.get('credential')!.label}</summary>
+        <div class="pair">
+          {comparison.routes.map(route => {
+            const cell = cellFor('credential', route.id);
+            return (
+              <div class:list={['route-cell', route.id]}>
+                <h3>{route.shortTitle}</h3>
+                <p class:list={['record-status', cell.status]}>{statusLabels[cell.status as keyof typeof statusLabels]}</p>
+                {cell.text.split('\n\n').map(paragraph => <p class="claim">{paragraph}</p>)}
+                <p class="check"><strong>Ask the program</strong> {cell.question}</p>
+                <ul class="source-links" aria-label="Sources">
+                  {cell.sourceIds.map(sourceId => <li><a href={'#source-' + sourceId}>{sources.get(sourceId)!.title}</a></li>)}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      </details>
+      <details data-pct-details id="outcomes">
+        <summary>What happened after training?</summary>
+        <p>For a fair comparison, ask for these four counts for the same group of trainees.</p>
+        <ol class="outcome-stages" aria-label="Counts to ask for">
+          {comparison.outcomes.stages.map(stage => <li>{stage.label}</li>)}
+        </ol>
+        <div class="pair">
+          {comparison.outcomes.byRoute.map(record => (
+            <div class:list={['route-cell', record.routeId]}>
+              <h3>{comparison.routes.find(route => route.id === record.routeId)!.shortTitle}</h3>
+              <p>{record.summary}</p>
+              <ul class="source-links" aria-label="Outcome sources">
+                {record.sourceIds.map(id => <li><a href={'#source-' + id}>{sources.get(id)!.title}</a></li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </details>
+    </section>
+
+    <aside class="archive-note" aria-labelledby="archive-title">
+      <img src="/archive/freedmens-hospital-training-1943-320.webp" width="320" height="383" alt="At Freedmen’s Hospital, instructor Thelma Harris demonstrates a nursing task to volunteer aide Maxine Jackson." loading="lazy" />
+      <div>
+        <h2 id="archive-title">Who protected pay at Freedmen’s Hospital?</h2>
+        <p>When Congress authorized the hospital’s transfer to Howard University in 1961, the law protected existing salary levels for eligible employees who transferred. It applied to those workers during the transfer.</p>
+        <ul class="source-links" aria-label="Historical sources">
+          <li><a href={payProtection.url}>Public Law 87-262, sections 1–2</a></li>
+          <li><a href="/p/registered-nurse/#history-freedmens-staff-protection-1961">Read the nursing history</a></li>
+          <li><a href="https://www.loc.gov/item/2017696521/">1943 photograph, Library of Congress</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="source-register" aria-labelledby="source-title">
+      <details data-pct-details>
+        <summary><h2 id="source-title">Source records ({comparison.sources.length})</h2></summary>
+        <p class="download"><a href="/data/pilots/dc-patient-care-technician.json">Download comparison data (JSON)</a></p>
+        <ul>
+          {comparison.sources.map(source => (
+            <li id={'source-' + source.id}>
+              {source.url ? <a href={source.url}>{source.title}</a> : <strong>{source.title}</strong>}
+              <p>{source.publisher} · {source.recordDate}</p>
+              <p>{source.locator}</p>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </section>
+  </div>
+</Layout>
+
+<script>
+  const revealTarget = () => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (!target) return;
+    let opened = false;
+    for (let node: HTMLElement | null = target; node; node = node.parentElement) {
+      if (node instanceof HTMLDetailsElement && !node.open) {
+        node.open = true;
+        opened = true;
+      }
+    }
+    if (opened) target.scrollIntoView();
+  };
+  revealTarget();
+  window.addEventListener('hashchange', revealTarget);
+  document.addEventListener('click', event => {
+    const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
+    if (link) setTimeout(revealTarget);
+  });
+
+  const printGuide = document.querySelector<HTMLButtonElement>('[data-print-pilot]');
+  const expandable = Array.from(document.querySelectorAll<HTMLDetailsElement>('details[data-pct-details]'));
+  const openedForPrint = new Set<HTMLDetailsElement>();
+  if (printGuide) {
+    printGuide.addEventListener('click', () => window.print());
+    printGuide.hidden = false;
+  }
+  window.addEventListener('beforeprint', () => {
+    for (const item of expandable) {
+      if (item.open) continue;
+      openedForPrint.add(item);
+      item.open = true;
+    }
+  });
+  window.addEventListener('afterprint', () => {
+    for (const item of openedForPrint) item.open = false;
+    openedForPrint.clear();
+  });
+</script>
+
+<style>
+  .route-pilot { max-width: 1040px; padding-block: clamp(16px, 3vw, 40px) 64px; --udc-tint: #eeeff7; --gw-tint: #f4e9df; }
+  .route-pilot[data-window="open"] [data-when="past"],
+  .route-pilot[data-window="past"] [data-when="open"] { display: none; }
+  .route-pilot a { color: var(--action); text-decoration: underline; text-underline-offset: .19em; overflow-wrap: anywhere; }
+  .route-pilot :is(a, button, summary, .contact-card):focus-visible { outline: 2px solid var(--action); outline-offset: 3px; }
+  .route-pilot p { line-height: 1.5; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+  .pilot-header { margin-bottom: 16px; }
+  .pilot-header nav { display: flex; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: .9rem; margin-bottom: 16px; }
+  .pilot-header nav a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -11px; }
+  h1 { font: 500 clamp(1.75rem, 5vw, 3.5rem)/1.05 var(--serif); letter-spacing: -.035em; text-wrap: balance; }
+  .place { margin-top: 8px; color: var(--rust); font: 500 clamp(1.15rem, 2.4vw, 1.6rem)/1.2 var(--serif); }
+  h2 { font: 500 clamp(1.5rem, 3vw, 2.1rem)/1.12 var(--serif); letter-spacing: -.02em; }
+
+  .route-intro { min-width: 0; padding: 16px 16px 8px; background: var(--udc-tint); border-inline-start: 3px solid var(--action); }
+  .route-intro.gw-health { background: var(--gw-tint); border-color: var(--rust); }
+  .route-intro h2 { font-size: clamp(1.3rem, 2.6vw, 1.75rem); }
+  .intake-status { margin-top: 8px; line-height: 1.4; }
+  .intake-link { display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem; line-height: 1.25; font-weight: 700; }
+  .route-intro .intake-link { margin-top: 4px; }
+  .review-note { margin-top: 8px; color: var(--muted); font-size: .875rem; }
+
+  .starting, .comparison, .contacts, .more-records, .archive-note, .source-register { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--edge); scroll-margin-top: 1rem; }
+  .starting { margin-top: 24px; }
+  .start { min-width: 0; }
+  .start h2 { font-size: clamp(1.3rem, 2.4vw, 1.6rem); }
+  .start > p { margin-top: 8px; }
+
+  details > summary { min-height: 44px; padding-block: 10px; font-size: .95rem; color: var(--action); font-weight: 700; line-height: 1.45; cursor: pointer; }
+  details[open] > summary { margin-bottom: 8px; }
+  details > :is(p, ul, ol, div, section) + :is(p, div, section) { margin-top: 8px; }
+
+  .comparison > h2 { margin-bottom: 8px; }
+  .question { padding-block: 16px 4px; scroll-margin-top: 1rem; }
+  .question + .question { border-top: 1px solid var(--edge); }
+  .question > h3 { font-size: 1.12rem; line-height: 1.3; font-weight: 800; margin-bottom: 12px; }
+  .answer, .route-cell { min-width: 0; padding-inline-start: 16px; border-inline-start: 3px solid var(--action); }
+  .answer.gw-health, .route-cell.gw-health { border-color: var(--rust); }
+  :is(.answer, .route-cell) :is(h3, h4, h5) { margin: 0 0 8px; color: var(--muted); font: 750 .82rem/1.3 var(--sans); letter-spacing: 0; }
+  .answer p + p { margin-top: 8px; }
+  .answer p strong, .shared-answer strong { display: block; }
+  .shared-answer { margin-top: 16px; padding-inline-start: 19px; max-width: 82ch; }
+  .question > details { margin-top: 8px; }
+  .comparison-row, .board-note { scroll-margin-top: 1rem; }
+  .row-label { margin: 0 0 12px; font-size: 1rem; line-height: 1.3; font-weight: 800; }
+  p.record-status { font-size: .88rem; font-weight: 700; color: var(--action); }
+  p.record-status.dated, p.record-status.open { color: var(--rust); }
+  .dated-note { margin-top: 8px; padding: 8px 12px; background: var(--gw-tint); font-size: .92rem; }
+  .claim { margin-top: 8px; }
+  .check { margin-top: 8px; padding-inline-start: 12px; border-inline-start: 2px solid var(--edge); }
+  .check strong { display: block; font-size: .91rem; }
+  .source-links { list-style: none; display: flex; flex-wrap: wrap; gap: 0 16px; padding: 0; margin: 4px 0 0; font-size: .9rem; }
+  .source-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .board-note { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--edge); }
+  .board-note > p { max-width: 82ch; }
+
+  .section-heading { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .print-guide { color: var(--action); border: 1px solid var(--edge); background: var(--panel); padding: .42rem .8rem; min-height: 44px; font-size: .9rem; font-weight: 700; }
+  .contact-card { min-width: 0; padding-block: 0 8px; scroll-margin-top: 1rem; }
+  .contact-card:target h3 { text-decoration: underline; text-decoration-color: var(--rust); text-underline-offset: .2em; }
+  .contact-card h3 { font: 500 1.35rem/1.2 var(--serif); margin-bottom: 12px; }
+  .route-pilot .primary-action { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; padding: 8px 16px; border: 1px solid var(--action); background: var(--udc-tint); font-weight: 750; line-height: 1.3; text-decoration: none; }
+  .route-pilot .gw-health .primary-action { border-color: var(--rust); background: var(--gw-tint); color: var(--text); }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 4px; }
+  .contact-links a { display: inline-flex; align-items: center; max-width: 100%; min-height: 44px; }
+  .contact-card > p { margin-top: 4px; }
+  .contact-card > details { margin-top: 4px; }
+  .ask-list { padding-inline-start: 1.1rem; margin: 0; line-height: 1.5; }
+  .ask-list li + li { margin-top: 8px; }
+
+  .more-records > h2 { margin-bottom: 8px; }
+  .more-records > details + details { border-top: 1px solid var(--edge); }
+  .more-records > details[open] { padding-bottom: 16px; }
+  .outcome-stages { display: flex; flex-wrap: wrap; gap: 4px 26px; padding-inline-start: 1.35rem; margin: 8px 0 16px; }
+
+  .archive-note { display: grid; grid-template-columns: minmax(75px, 120px) minmax(0, 1fr); align-items: start; gap: 16px 24px; }
+  .archive-note h2 { margin-bottom: 8px; }
+  .archive-note p { color: var(--muted); }
+  .archive-note img { width: 100%; height: auto; }
+
+  .source-register { padding-top: 12px; }
+  .source-register summary h2 { display: inline; font-size: clamp(1.3rem, 2.4vw, 1.6rem); color: var(--text); }
+  .source-register ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; list-style: none; padding: 0; margin: 8px 0 0; }
+  .source-register li { border-top: 1px solid var(--edge); font-size: .9rem; scroll-margin-top: 1rem; }
+  .source-register li:target { padding-inline: 12px; background: var(--udc-tint); outline: 2px solid var(--action); }
+  .source-register li { padding: 4px 0 12px; }
+  .source-register li a, .source-register li strong { display: inline-flex; align-items: center; min-height: 44px; font-weight: 750; line-height: 1.3; }
+  .source-register li p { color: var(--muted); line-height: 1.4; }
+  .source-register li p + p { margin-top: 4px; }
+  .download a { display: inline-flex; align-items: center; min-height: 44px; }
+
+  @media (max-width: 610px) {
+    .pair, .source-register ul { grid-template-columns: 1fr; }
+    .pair.routes { gap: 8px; }
+    .pilot-header { margin-bottom: 12px; }
+    .pilot-header nav { display: none; }
+    .route-intro { padding: 12px 16px 4px; }
+    .route-intro .intake-link { margin-top: 0; }
+    .archive-note { grid-template-columns: 1fr; }
+    .archive-note img { width: 100px; }
+  }
+  @media print {
+    :global(.mast), :global(.foot), .pilot-header nav, .print-guide, .archive-note, .download { display: none !important; }
+    .route-pilot { width: auto; max-width: none; margin: 0; padding: 0; font-size: 10pt; }
+    h1 { font-size: 28pt; }
+    h2 { font-size: 18pt; }
+    .route-intro h2 { font-size: 15pt; }
+    .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .question, .comparison-row, .board-note, .contact-card, .source-register li { break-inside: avoid; }
+    .source-register a[href^="https://"]::after { content: " (" attr(href) ")"; font-size: 8pt; font-weight: 400; }
+  }
+</style>

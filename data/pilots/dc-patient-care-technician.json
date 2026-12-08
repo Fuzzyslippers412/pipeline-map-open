@@ -1,0 +1,322 @@
+{
+  "id": "dc-patient-care-technician",
+  "version": 4,
+  "jurisdiction": "Washington, DC",
+  "checkedOn": "2026-12-05",
+  "updatedOn": "2026-12-07",
+  "routes": [
+    {
+      "id": "udc",
+      "title": "University of the District of Columbia",
+      "shortTitle": "UDC Workforce Development",
+      "type": "College-based training",
+      "intakeStatus": "Apply December 10. PCT seat availability is unconfirmed.",
+      "nextStepLabel": "How to apply December 10",
+      "summary": "UDC Admissions confirmed that PCT applicants can apply on December 10, 2026. Seat availability is still unconfirmed.",
+      "nextStepDetail": "Apply online on Thursday, December 10, or bring your required documents to the open house from 10 a.m. to 2 p.m. ET. Call Workforce Development to confirm the venue and ask about PCT seats.",
+      "contactSourceId": "udc-intake",
+      "contactLabel": "UDC Workforce Development",
+      "sourceLinkLabel": "Open the UDC application page",
+      "email": "workforce@udc.edu",
+      "phone": "202-274-7181",
+      "healthcarePhone": "202-274-7271"
+    },
+    {
+      "id": "gw-health",
+      "title": "George Washington Health Network",
+      "shortTitle": "GW Health Network",
+      "type": "Employer-paid training in the published record",
+      "intakeStatus": "The 2024 program described paid training. Current intake and pay unverified.",
+      "nextStepLabel": "Ask the Academy about openings and pay",
+      "summary": "DC’s employment agency describes paid on-the-job training in its launch listing. Ask the Healthcare Academy for an active trainee posting and today’s rate.",
+      "contactSourceId": "gw-academy-partner",
+      "contactLabel": "DC Alliance for Healthcare Careers",
+      "sourceLinkLabel": "Read the Academy’s GW program record",
+      "email": "Health.Careers@dc.gov",
+      "phone": "202-724-7000"
+    }
+  ],
+  "startingPoints": [
+    {
+      "id": "experienced",
+      "title": "I already have nurse aide experience",
+      "text": "DC’s PCT trainee rule calls for nurse aide certification after an exam the Board accepts and at least one year of documented nursing-related work. A supervising nurse or employer can document that work.",
+      "nextStep": "Gather proof of certification and ask your supervisor or employer to document your experience. Check which documents the program accepts for this cohort.",
+      "sourceIds": ["dc-pct-trainees"],
+      "actionSourceId": "dc-pct-trainees",
+      "actionLabel": "Read the DC trainee rule"
+    },
+    {
+      "id": "new-to-healthcare",
+      "title": "I’m new to healthcare",
+      "text": "Start by exploring certified nurse aide (CNA) training. Academy of Hope advertises no-cost CNA training for DC residents and listed limited Winter 2027 space when checked. Its published CNA program includes 200 classroom and lab hours and 40 clinical hours. DC Health’s 2025 directory records full CNA program approval at the Ward 5 location.",
+      "nextStep": "Ask Academy of Hope about a seat, campus, schedule, and screening or exam costs. Before choosing a nurse aide job, ask a PCT program what work it accepts toward DC’s one-year trainee requirement.",
+      "sourceIds": ["academy-cna", "dc-cna-list-2025", "dc-pct-trainees"],
+      "actionSourceId": "academy-cna",
+      "actionLabel": "Explore Academy of Hope’s CNA program"
+    }
+  ],
+  "sources": [
+    {
+      "id": "udc-pathways",
+      "title": "Workforce Development pathways",
+      "publisher": "University of the District of Columbia",
+      "url": "https://www.udc.edu/workforce-development/pathway",
+      "recordDate": "Undated program listing",
+      "locator": "Healthcare → Direct Healthcare"
+    },
+    {
+      "id": "udc-registrar",
+      "title": "Spring 2027 registrar class search",
+      "publisher": "University of the District of Columbia",
+      "url": "https://reg-prod.ec.udc.edu/StudentRegistrationSsb/ssb/term/termSelection?mode=search",
+      "recordDate": "Spring 2027 section, checked December 5, 2026",
+      "locator": "Select Spring 2027, enter course number 220, and open Patient Care Technician (WHDC 220, CRN 28847). See Class Details, Instructor/Meeting Times, Enrollment/Waitlist, and Fees."
+    },
+    {
+      "id": "udc-intake",
+      "title": "Spring 2027 application notice",
+      "publisher": "University of the District of Columbia",
+      "url": "https://www.udc.edu/wdll-app",
+      "recordDate": "Spring 2027 admissions notice",
+      "locator": "WDLL Application notice and contact information"
+    },
+    {
+      "id": "udc-admissions-email",
+      "kind": "correspondence",
+      "title": "UDC admissions reply to Door Notes",
+      "publisher": "University of the District of Columbia, Workforce Development and Lifelong Learning",
+      "recordDate": "December 7, 2026",
+      "locator": "Direct email reply about December 10 applications, tuition and healthcare costs, and the healthcare information session."
+    },
+    {
+      "id": "udc-cost",
+      "title": "Workforce program costs and eligibility",
+      "publisher": "University of the District of Columbia",
+      "url": "https://www.udc.edu/workforce-development/",
+      "recordDate": "Undated program guidance",
+      "locator": "Learn More About WDLL → Cost and Eligibility"
+    },
+    {
+      "id": "udc-healthcare",
+      "title": "Healthcare pathway flyer",
+      "publisher": "University of the District of Columbia",
+      "url": "https://docs.udc.edu/wd/Final%20Healthcare%20Pathway%20Flyer.pdf",
+      "recordDate": "Undated pathway flyer",
+      "locator": "Page 1, Eligibility and Direct Healthcare"
+    },
+    {
+      "id": "udc-pct-catalog",
+      "title": "UDC catalog: patient care technician curriculum",
+      "publisher": "University of the District of Columbia",
+      "url": "https://www.udc.edu/_docs/academics/course-catalog/2024-2026.catalog.pdf#page=305",
+      "recordDate": "2024–2026 course catalog",
+      "locator": "Patient Care Technician, printed pages 305–306"
+    },
+    {
+      "id": "udc-pct-catalog-credential",
+      "title": "UDC catalog: healthcare credentials",
+      "publisher": "University of the District of Columbia",
+      "url": "https://www.udc.edu/_docs/academics/course-catalog/2024-2026.catalog.pdf#page=304",
+      "recordDate": "2024–2026 course catalog",
+      "locator": "Healthcare Credentials table, Patient Care Technician row, printed page 304"
+    },
+    {
+      "id": "udc-pct-factbook-2022-23",
+      "title": "UDC Factbook: 2022–23 course enrollment and completion",
+      "publisher": "University of the District of Columbia",
+      "url": "https://docs.udc.edu/irap/UDC-Factbook-AY2022-2023.pdf#page=59",
+      "recordDate": "Academic year 2022–23",
+      "locator": "Table 23, Patient Care Technician row, printed page 58"
+    },
+    {
+      "id": "udc-prior-pct-checklist",
+      "title": "UDC’s Summer 2026 PCT admissions checklist",
+      "publisher": "University of the District of Columbia",
+      "url": "https://www.udc.edu/_docs/workforce-development/final-wdll-summer-26-healthcare-admissions-flyer.pdf#page=2",
+      "recordDate": "Summer 2026 cohort",
+      "locator": "Page 2, Admission File Checklist"
+    },
+    {
+      "id": "gw-launch",
+      "title": "GW Health Network training program",
+      "publisher": "DC Department of Employment Services",
+      "url": "https://does.dc.gov/page/george-washington-health-network-training-program",
+      "recordDate": "Program launch listed as fall 2024",
+      "locator": "Patient Care Technician column, not the adjacent technician programs"
+    },
+    {
+      "id": "gw-academy-partner",
+      "title": "Healthcare Academy: GW Health Network",
+      "publisher": "DC Alliance for Healthcare Careers",
+      "url": "https://doesdcahc.org/training-partnerships/george-washington-health-network/",
+      "recordDate": "Describes the fall 2024 launch",
+      "locator": "Patient Care Technician section and Academy contact information"
+    },
+    {
+      "id": "dc-healthcare-academy",
+      "title": "DC Healthcare Academy patient care technician guide",
+      "publisher": "DC Alliance for Healthcare Careers",
+      "url": "https://doesdcahc.org/careers/patient-care-technician/",
+      "recordDate": "Lists GW Health for fall 2025",
+      "locator": "DC Registration Requirements, training programs and contact"
+    },
+    {
+      "id": "dc-pct-rules",
+      "title": "DC patient care technician regulations",
+      "publisher": "DC Health",
+      "url": "https://dchealth.dc.gov/sites/default/files/dc/sites/doh/service_content/attachments/Chapter%2097%20Patient%20Care%20Technicians%209.10.2021.pdf#page=3",
+      "recordDate": "PDF updated September 10, 2021",
+      "locator": "Title 17 DCMR, Chapter 97, §§ 9701 and 9704–9705"
+    },
+    {
+      "id": "dc-pct-trainees",
+      "title": "DC minimum qualifications for PCT trainees",
+      "publisher": "DC Health",
+      "url": "https://dchealth.dc.gov/sites/default/files/dc/sites/doh/service_content/attachments/Chapter%2097%20Patient%20Care%20Technicians%209.10.2021.pdf#page=18",
+      "recordDate": "PDF updated September 10, 2021",
+      "locator": "Title 17 DCMR, § 9728, printed page 17"
+    },
+    {
+      "id": "academy-cna",
+      "title": "Academy of Hope nurse aide training",
+      "publisher": "Academy of Hope Adult Public Charter School",
+      "url": "https://aohdc.org/certified-nursing-assistant/",
+      "recordDate": "Winter 2027 space listed, checked December 5, 2026",
+      "locator": "Program, benefits, and requirements"
+    },
+    {
+      "id": "dc-cna-list-2025",
+      "title": "DC Health’s 2025 nurse aide training directory",
+      "publisher": "DC Health",
+      "url": "https://dchealth.dc.gov/sites/default/files/dc/sites/doh/publication/attachments/HHA%20and%20CNA%20Schools%20list%202025.pdf#page=1",
+      "recordDate": "2025 directory",
+      "locator": "Page 1, Academy of Hope APCS, 2315 18th Place NE"
+    },
+    {
+      "id": "dc-board",
+      "title": "DC Board of Nursing application information",
+      "publisher": "DC Health",
+      "url": "https://dchealth.dc.gov/service/board-nursing-online-licensing-applications",
+      "recordDate": "Undated application page",
+      "locator": "Patient Care Technician under nursing assistive personnel"
+    }
+  ],
+  "rows": [
+    {
+      "id": "intake",
+      "label": "Can I apply?",
+      "cells": {
+        "udc": {
+          "status": "confirmed",
+          "text": "UDC Admissions confirmed that PCT applicants can apply on December 10, online that day or at the open house from 10 a.m. to 2 p.m. ET. UDC describes this as the final Spring 2027 application opportunity.\n\nThe registrar showed eight lecture seats on December 5. Seat availability for new PCT applicants remains unconfirmed.",
+          "sourceIds": ["udc-admissions-email", "udc-intake", "udc-registrar"],
+          "question": "Are PCT seats still available to new applicants? Which documents do I need to bring to the open house?"
+        },
+        "gw-health": {
+          "status": "open",
+          "text": "The public program record describes rolling starts after enrollment and dates the launch to fall 2024. The Academy’s career guide lists GW Health for fall 2025. As of December 5, we found no active public application for this specific PCT trainee route.",
+          "sourceIds": ["gw-academy-partner", "dc-healthcare-academy"],
+          "question": "Is GW Health recruiting PCT trainees now? Where is the current application or job posting?"
+        }
+      }
+    },
+    {
+      "id": "pay",
+      "label": "Pay and out-of-pocket costs",
+      "cells": {
+        "udc": {
+          "status": "open",
+          "text": "UDC Admissions confirmed there is no tuition for workforce classes. Healthcare students have out-of-pocket costs that vary by class. UDC said the healthcare team will explain them at the December 10 open house. The PCT total and any training pay are still unconfirmed.\n\nThe Summer 2026 PCT checklist included screenings and CPR certification. Ask which costs apply to Spring 2027.",
+          "sourceIds": ["udc-admissions-email", "udc-cost", "udc-prior-pct-checklist"],
+          "question": "Can you give me an itemized total for this cohort, including screenings, CPR, any uniform or supplies, and the exam? Are clinical hours paid or is a stipend available?"
+        },
+        "gw-health": {
+          "status": "dated",
+          "text": "Current pay and which hours are paid remain unverified.\n\nThe fall 2024 launch listing reported $17.50–$21.42 per hour for hired trainees and described all hours as paid. Ask whether the next intake pays for on-the-job training and online modules.",
+          "sourceIds": ["gw-launch", "gw-academy-partner"],
+          "question": "What is the current hourly training rate? Are classroom or online modules paid, and who covers fees?"
+        }
+      }
+    },
+    {
+      "id": "schedule",
+      "label": "Hours and time to finish",
+      "cells": {
+        "udc": {
+          "status": "listed",
+          "text": "The Spring 2027 registrar lists lecture only, January 11–April 29, on Monday, Tuesday, Thursday and Friday from 5 to 8:30 p.m. ET at Old Congress Heights, room E308.\n\nThe 2024–2026 catalog describes 110 clinical hours as part of 185 total hours, typically one full clinical day a week. Spring 2027 clinical dates, shifts, and placement are unconfirmed. UDC Admissions said the healthcare information session covers clinical scheduling, placement, and total clinical hours.",
+          "sourceIds": ["udc-registrar", "udc-pct-catalog", "udc-admissions-email"],
+          "question": "When is the healthcare information session? Can I get the clinical calendar, location, shift times, and required hours for Spring 2027?"
+        },
+        "gw-health": {
+          "status": "dated",
+          "text": "The current cohort’s schedule is unconfirmed.\n\nThe fall 2024 launch record described on-the-job learning with online modules, up to 40 hours per week and up to six months. Hours depended on the department.",
+          "sourceIds": ["gw-launch"],
+          "question": "What is the actual shift pattern, start date, and duration for the next group?"
+        }
+      }
+    },
+    {
+      "id": "admission",
+      "label": "Who gets in?",
+      "cells": {
+        "udc": {
+          "status": "listed",
+          "text": "The UDC healthcare flyer lists DC residency, an information session and assessments, plus background, drug, and medical clearances.",
+          "sourceIds": ["udc-healthcare"],
+          "question": "How does § 9728 apply to this cohort? What proof of nurse aide certification and prior work should I bring?"
+        },
+        "gw-health": {
+          "status": "open",
+          "text": "The program page describes hiring into the training model. It does not give current applicant requirements or establish whether external candidates can apply.",
+          "sourceIds": ["gw-launch", "dc-healthcare-academy"],
+          "question": "Is this open to new applicants or current employees only? How does § 9728 apply to the training?"
+        }
+      }
+    },
+    {
+      "id": "credential",
+      "label": "What do I finish with?",
+      "cells": {
+        "udc": {
+          "status": "open",
+          "text": "UDC’s 2024–2026 catalog lists the National Healthcareer Association’s Certified Patient Care Technician/Assistant credential (NHA CPCT/A). The Spring 2027 exam arrangements, voucher coverage, and fees remain unconfirmed.",
+          "sourceIds": ["udc-pct-catalog-credential"],
+          "question": "What completion document and exam preparation does this cohort provide? Can the program give me its current Board approval details?"
+        },
+        "gw-health": {
+          "status": "dated",
+          "text": "The launch listing describes a certificate of completion and eligibility to take a National Healthcareer Association exam. The academy’s general guide names a different exam provider.",
+          "sourceIds": ["gw-launch", "dc-healthcare-academy"],
+          "question": "Which exam does this cohort use, is it covered, and what happens to employment after training ends?"
+        }
+      }
+    }
+  ],
+  "shared": {
+    "text": "DC’s trainee rule (§ 9728) lists a high-school credential, nurse aide certification, at least one year of documented nursing-related work, and proof of vaccination or immunity. DC Board of Nursing certification is a separate step from program admission, course completion, a national exam credential, or a job offer.",
+    "sourceIds": ["dc-pct-trainees", "dc-pct-rules", "dc-board"],
+    "question": "How does the trainee rule apply to this program? Which exam and course does the Board accept, and what application, documents, and fees are currently required?"
+  },
+  "outcomes": {
+    "stages": [
+      {"id": "started", "label": "Started training"},
+      {"id": "completed", "label": "Completed training"},
+      {"id": "dc-certified", "label": "Earned DC certification"},
+      {"id": "paid-employment", "label": "Entered or stayed in paid PCT work"}
+    ],
+    "byRoute": [
+      {
+        "routeId": "udc",
+        "sourceIds": ["udc-pct-factbook-2022-23"],
+        "summary": "UDC reported 8 PCT course enrollments and 8 completions in academic year 2022–23. The factbook lists annual course counts. DC certification and employment counts for that group are still unverified."
+      },
+      {
+        "routeId": "gw-health",
+        "sourceIds": ["gw-launch", "gw-academy-partner"],
+        "summary": "The fall 2024 launch record advertised 19 training slots. Published counts for starts, completions, DC certification, and paid employment are still unverified."
+      }
+    ]
+  }
+}
